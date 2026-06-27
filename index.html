@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Resume Screening System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Resume Screening System</h1>
+
+    <h3>Enter Job Description</h3>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <textarea
+            name="job_description"
+            placeholder="Enter Job Description Here..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <label><b>📄 Upload Resume (Optional)</b></label>
+
+        <br><br>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf,.doc,.docx">
+
+        <br><br>
+
+        <button type="submit">
+            Match Resumes
+        </button>
+
+    </form>
+
+    {% if uploaded_filename %}
+
+    <br>
+
+    <p style="color:green;font-weight:bold;font-size:18px;">
+
+        ✅ Uploaded Resume :
+        {{ uploaded_filename }}
+
+    </p>
+
+    {% endif %}
+
+{% if job_description %}
+
+<hr>
+
+<h2>📄 Job Description</h2>
+
+<div class="job-box">
+
+{{ job_description }}
+
+</div>
+
+{% endif %}
+
+
+{% if results %}
+
+<hr>
+
+<h2>📊 Screening Statistics</h2>
+
+<div class="stats">
+
+<div class="card">
+
+<h3>{{ total_resumes }}</h3>
+
+<p>Total Resumes</p>
+
+</div>
+
+<div class="card">
+
+<h3>{{ highest_score }}%</h3>
+
+<p>Highest Score</p>
+
+</div>
+
+<div class="card">
+
+<h3>{{ average_score }}%</h3>
+
+<p>Average Score</p>
+
+</div>
+
+</div>
+
+<h2>🏆 Top Matching Resumes</h2>
+
+<table>
+
+<tr>
+
+<th>Rank</th>
+
+<th>Resume ID</th>
+
+<th>Match %</th>
+
+<th>Status</th>
+
+<th>Progress</th>
+
+</tr>
+
+{% for row in results %}
+
+<tr>
+
+<td>
+
+{% if loop.index==1 %}
+🥇
+{% elif loop.index==2 %}
+🥈
+{% elif loop.index==3 %}
+🥉
+{% else %}
+{{ loop.index }}
+{% endif %}
+
+</td>
+
+<td>{{ row.Resume_ID }}</td>
+
+<td>{{ "%.2f"|format(row.Match_Score) }}%</td>
+
+<td>
+
+{% if row.Status=="Excellent" %}
+
+<span class="excellent">
+Excellent
+</span>
+
+{% elif row.Status=="Good" %}
+
+<span class="good">
+Good
+</span>
+
+{% elif row.Status=="Average" %}
+
+<span class="average">
+Average
+</span>
+
+{% else %}
+
+<span class="poor">
+Poor
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="progress">
+
+<div
+class="progress-bar"
+style="width:{{ row.Match_Score }}%;">
+
+</div>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/download">
+
+<button class="download">
+
+⬇ Download Results
+
+</button>
+
+</a>
+
+{% endif %}
+
+<footer>
+
+<hr>
+
+<h3>Developed by</h3>
+
+<p><b>Jino Reat</b></p>
+
+<p>Integrated M.Tech Software Engineering</p>
+
+<p>VIT Vellore</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>
